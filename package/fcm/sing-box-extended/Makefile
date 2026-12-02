@@ -1,8 +1,8 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=sing-box-extended
-PKG_VERSION:=1.14.3
-PKG_RELEASE:=5
+PKG_VERSION:=1.14.6
+PKG_RELEASE:=1
 
 # 上游 tag 是 v1.14.3-extended-2.7.3，但 "-extended-2.7.3" 不能进 PKG_VERSION：
 # OpenWrt 25.12 的包管理器是 apk，它的版本语法是
@@ -15,11 +15,11 @@ PKG_RELEASE:=5
 #   - 包版本用 1.14.3-r$(PKG_RELEASE)
 #   - 完整 tag 放在 PKG_EXTENDED_SUFFIX，只用于源码 URL 和二进制里的
 #     constant.Version（sing-box version 仍显示 1.14.3-extended-2.7.3）
-PKG_EXTENDED_SUFFIX:=extended-2.7.3
+PKG_EXTENDED_SUFFIX:=extended-2.7.4
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(PKG_EXTENDED_SUFFIX).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/shtorm-7/sing-box-extended/tar.gz/refs/tags/v$(PKG_VERSION)-$(PKG_EXTENDED_SUFFIX)?
-PKG_HASH:=9b9b4015b7ed9ff632a97b1ed5d024de8828e4d8e8afbebae6a10780bc555511
+PKG_HASH:=40ff9bf76a332a78c90d55a83a56a2d4ad32d623bb66ec9174c961720dc5a2f1
 
 # 源码包里的顶层目录就叫 sing-box-extended-1.14.3-extended-2.7.3；
 # include/unpack.mk 是解到 $(PKG_BUILD_DIR)/.. 的，靠同名合并，
